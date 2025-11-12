@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Entrada e Saída</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button onclick="mostrarSecao('registro')">Registro</button>
+      <button onclick="mostrarSecao('leitor')">Leitor</button>
+      <button onclick="mostrarSecao('opcoes')">Opções</button>
+      <button id="exportarExcel">Exportar para Excel</button>
+    </header>
+
+    <div class="container">
+      <div id="registro" class="secao">
+        <h2>Registro de Entrada / Saída</h2>
+        <form id="formRegistro">
+          <label>Nome da pessoa:</label>
+          <input type="text" id="nomeRegistro" required />
+          <button type="submit">Registrar</button>
+        </form>
+        <input type="text" id="busca" placeholder="🔍 Filtrar por nome..." />
+        <button id="limparTabela">🗑️ Limpar Tabela</button>
+        <table id="tabelaRegistros">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Data</th>
+              <th>Hora de Entrada</th>
+              <th>Hora de Saída</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="leitor" class="secao" style="display: none">
+        <h2>Leitor</h2>
+        <p style="text-align: center">Em breve...</p>
+      </div>
+
+      <div id="opcoes" class="secao" style="display: none">
+        <h2>Opções</h2>
+        <p style="text-align: center">
+          Configurações e personalizações futuras.
+        </p>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
